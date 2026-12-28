@@ -1,0 +1,99 @@
+ANY LAB TEST NOW SECURE INTRANET — PLESK SETUP
+================================================
+
+Website address: https://intranet.altnavl.com/
+Stylesheet address: https://intranet.altnavl.com/css/styles.css
+Health check: https://intranet.altnavl.com/api/health
+
+This is a Node.js application, not a collection of ordinary HTML files.
+Uploading the ZIP is only the first step. Plesk must run the application.
+
+1. PREPARE THE SUBDOMAIN
+
+In Plesk, open Websites & Domains and select intranet.altnavl.com.
+Make sure the DNS record points to this Plesk server.
+Use SSL/TLS Certificates to issue or assign a valid certificate for
+intranet.altnavl.com. Require HTTPS.
+
+2. UPLOAD THE PACKAGE
+
+Open File Manager for the intranet.altnavl.com subscription.
+Upload this ZIP into a private application folder, extract it, and make sure
+package.json is directly inside the selected Application Root.
+
+Do not upload a production .env file through FTP. Enter environment variables
+in Plesk's Node.js screen or an approved secrets manager.
+
+3. CREATE MARIADB
+
+In Databases, create a MariaDB database and a separate database user used
+only by this application. Give that user access only to the intranet database.
+Record the database name, username, password, server/host, and port.
+
+MariaDB is the expected database type for this package.
+
+4. ENABLE NODE.JS
+
+Open Websites & Domains > intranet.altnavl.com > Node.js.
+If Node.js is missing, the server administrator must install the free Node.js
+Toolkit extension. Select Node.js 22 or newer and Production mode.
+
+Application Root: the extracted folder containing package.json
+Document Root: the application's public folder, when Plesk requires one
+Application Startup File: .next/standalone/server.js after the build
+
+Click NPM Install.
+Run the build script named: build
+
+5. ADD ENVIRONMENT VARIABLES
+
+Use .env.example as the list of variable names. Enter real values in Plesk.
+
+DATABASE_URL must follow this form:
+mysql://USERNAME:PASSWORD@DATABASE_HOST:3306/DATABASE_NAME
+
+For a database on the same Plesk server, DATABASE_HOST is normally 127.0.0.1.
+URL-encode special characters in the password before placing it in this URL.
+
+Generate long, unique random values for:
+- AUDIT_IP_PEPPER
+- BOOTSTRAP_TOKEN
+
+Use DB_SSL=require when the database requires TLS. DB_SSL=disable is suitable
+only for a private local database connection protected inside the server.
+
+6. CREATE THE DATABASE TABLES
+
+Run the package script: db:migrate
+
+This creates the users, roles, permissions, content, session, login-attempt,
+and audit-log tables. Do not create those tables manually.
+
+7. START AND CHECK THE APPLICATION
+
+Enable or restart the Node.js application. Visit:
+https://intranet.altnavl.com/api/health
+
+It should display: {"status":"ok"}
+
+Also verify:
+https://intranet.altnavl.com/css/styles.css
+https://intranet.altnavl.com/Logo.png
+
+8. CREATE THE FIRST ADMINISTRATOR
+
+The first administrator is created once using the BOOTSTRAP_TOKEN. The exact
+request is in README.md. A server administrator can run it from the Plesk
+terminal. After it succeeds, remove BOOTSTRAP_TOKEN from the running
+application and restart it.
+
+9. REQUIRED SECURITY AND HIPAA WORK
+
+This code alone does not make the system HIPAA compliant. Before any ePHI is
+used, confirm that the hosting provider and relevant vendors will sign BAAs;
+enable encrypted backups and tested restores; enforce TLS; restrict server and
+database access; establish audit retention, incident response, access reviews,
+workforce policies, and MFA; and obtain compliance/security approval.
+
+Do not place ePHI in dashboard links, URLs, content blocks, or audit metadata
+until the complete environment and operating procedures are approved.

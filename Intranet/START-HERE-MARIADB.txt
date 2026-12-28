@@ -1,0 +1,25 @@
+ANY LAB TEST NOW INTRANET — MARIADB REPLACEMENT PACKAGE
+=======================================================
+
+This package replaces the earlier PostgreSQL version.
+
+1. Upload this ZIP to the document/application root for intranet.altnavl.com.
+2. Extract it and allow Plesk to overwrite files with the same names.
+3. The old drizzle folder and pnpm-lock.yaml may remain on the server; the
+   MariaDB application does not use them. The active migration folder is
+   drizzle-mariadb.
+4. In Plesk, create a MariaDB database and a separate database user.
+5. In the Node.js environment variables, set DATABASE_URL in this format:
+
+   mysql://USERNAME:PASSWORD@127.0.0.1:3306/DATABASE_NAME
+
+   URL-encode special characters in the password when placing it in the URL.
+6. Set DB_SSL=disable for a local MariaDB connection on the same server.
+7. Set the other variables listed in .env.example.
+8. Click NPM Install, run the build script, then run db:migrate.
+9. Restart the Node.js application and open:
+
+   https://intranet.altnavl.com/api/health
+
+Continue with PLESK-SETUP.txt for the remaining security and administrator
+setup steps.
