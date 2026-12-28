@@ -1,15 +1,75 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Contact Any Lab Test Now Asheville."><meta name="robots" content="noindex, nofollow, noarchive"><title>Contact | Any Lab Test Now Asheville</title><link rel="stylesheet" href="css/styles.css"></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact Any Lab Test Now Asheville.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Contact | Any Lab Test Now Asheville</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/forms.js" defer></script>
+</head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="Any Lab Test Now Asheville home"><img src="assets/images/altn-logo-blue-black.png" alt="Any Lab Test Now"></a><nav class="nav-bar" aria-label="Primary navigation"><a class="nav-link" href="https://intranet.altnavl.com/">Team Intranet</a><a class="nav-link" href="jobs.html">Jobs</a><a class="nav-link active" href="contact.html" aria-current="page">Contact</a></nav></div></header>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Any Lab Test Now Asheville home">
+        <img src="assets/images/altn-logo-blue-black.png" alt="Any Lab Test Now" width="1920" height="381">
+      </a>
+      <nav class="nav-bar" aria-label="Primary navigation">
+        <a class="nav-link" href="https://intranet.altnavl.com/">Team Intranet</a>
+        <a class="nav-link" href="jobs.html">Jobs</a>
+        <a class="nav-link active" href="contact.html" aria-current="page">Contact</a>
+      </nav>
+    </div>
+  </header>
+
   <main id="main" class="section-shell page-main">
-    <section class="page-heading"><p class="eyebrow">We’re here to help</p><h1>Contact Us</h1><p>Send our Asheville team a message and we’ll follow up as soon as possible.</p></section>
+    <section class="page-heading">
+      <p class="eyebrow">We’re here to help</p>
+      <h1>Contact Us</h1>
+      <p>Send our Asheville team a message and we’ll follow up as soon as possible.</p>
+    </section>
+
     <div class="contact-layout">
-      <section class="form-card"><h2>Send a message</h2><form action="php/contact.php" method="post"><div class="form-grid"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label><label>Phone <span class="field-note">Optional</span><input type="tel" name="phone" autocomplete="tel"></label><label>Subject<input name="subject" required></label></div><label>Message<textarea name="message" rows="7" required></textarea></label><button class="button button-primary" type="submit">Send message</button></form></section>
-      <aside class="contact-card"><h2>Asheville location</h2><a href="https://maps.google.com/?q=226+Airport+Road+Suite+200+Arden+NC+28704"><span class="round-icon" aria-hidden="true">⌖</span><span><strong>Visit us</strong>226 Airport Road, Suite 200<br>Arden, NC 28704</span></a><a href="tel:+18288122586"><span class="round-icon" aria-hidden="true">☎</span><span><strong>Call us</strong>828-812-2586</span></a><a href="https://www.anylabtestnow.com/arden-28704/"><span class="round-icon" aria-hidden="true">◎</span><span><strong>Official website</strong>anylabtestnow.com/arden-28704</span></a></aside>
+      <section class="form-card">
+        <h2>Send a message</h2>
+        <div id="form-status" class="form-status" role="status" tabindex="-1" hidden></div>
+        <form action="php/contact.php" method="post" data-form="contact">
+          <div class="form-grid">
+            <label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
+            <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+            <label>Phone <span class="field-note">Optional</span><input type="tel" name="phone" autocomplete="tel" maxlength="40"></label>
+            <label>Subject<input name="subject" maxlength="150" required></label>
+          </div>
+          <label>Message<textarea name="message" rows="7" maxlength="5000" required></textarea></label>
+          <!-- Spam protection: people never see this field; bots fill it in. -->
+          <div class="hp-field" aria-hidden="true">
+            <label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <input type="hidden" name="js_check" value="">
+          <input type="hidden" name="form_elapsed" value="">
+          <p class="privacy-note">Please don’t include medical details or test results in this form.</p>
+          <button class="button button-primary" type="submit">Send message</button>
+        </form>
+      </section>
+
+      <aside class="contact-card">
+        <h2>Asheville location</h2>
+        <a href="https://maps.google.com/?q=226+Airport+Road+Suite+20+Arden+NC+28704"><span class="round-icon" aria-hidden="true">⌖</span><span><strong>Visit us</strong>226 Airport Road, Suite 20<br>Arden, NC 28704</span></a>
+        <a href="tel:+18288122586"><span class="round-icon" aria-hidden="true">☎</span><span><strong>Call us</strong>828-812-2586</span></a>
+        <a href="https://www.anylabtestnow.com/arden-28704/"><span class="round-icon" aria-hidden="true">◎</span><span><strong>Official website</strong>anylabtestnow.com/arden-28704</span></a>
+      </aside>
     </div>
   </main>
-  <footer class="site-footer"><div class="footer-grid section-shell"><a href="https://maps.google.com/?q=226+Airport+Road+Suite+200+Arden+NC+28704"><span aria-hidden="true">⌖</span><span>226 Airport Road, Suite 200<br>Arden, NC 28704</span></a><a href="tel:+18288122586"><span aria-hidden="true">☎</span><span>828-812-2586</span></a><a href="https://www.anylabtestnow.com/arden-28704/"><span aria-hidden="true">◎</span><span>Official Website</span></a></div><p class="copyright">© 2026 Any Lab Test Now Asheville. All rights reserved.</p></footer>
-</body></html>
+
+  <footer class="site-footer">
+    <div class="footer-grid section-shell">
+      <a href="https://maps.google.com/?q=226+Airport+Road+Suite+20+Arden+NC+28704"><span aria-hidden="true">⌖</span><span>226 Airport Road, Suite 20<br>Arden, NC 28704</span></a>
+      <a href="tel:+18288122586"><span aria-hidden="true">☎</span><span>828-812-2586</span></a>
+      <a href="https://www.anylabtestnow.com/arden-28704/"><span aria-hidden="true">◎</span><span>Official Website</span></a>
+    </div>
+    <p class="copyright">© 2026 Any Lab Test Now Asheville. All rights reserved.</p>
+  </footer>
+</body>
+</html>
